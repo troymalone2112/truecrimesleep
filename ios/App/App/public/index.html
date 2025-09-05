@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- NATIVE iOS APP VIEWPORT - ZERO WEBKIT INTERFERENCE -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover, shrink-to-fit=no, minimal-ui" />
+    <!-- FULL NATIVE iOS INTEGRATION -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <meta name="apple-mobile-web-app-title" content="True Crime" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="msapplication-tap-highlight" content="no" />
+    <title>True Crime at Bedtime</title>
+    <script type="module" crossorigin src="/assets/index-BM5imBpn.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-DlFpUyAq.css">
+  </head>
+  <body style="margin: 0; padding: 0; background: #000; overflow-x: hidden; -webkit-overflow-scrolling: touch;">
+    <div id="root" style="width: 100%; min-height: 100vh; background: #000;"></div>
+    
+    <!-- NATIVE iOS COMPATIBILITY LAYER -->
+    <script>
+      // DETECT NATIVE iOS CAPACITOR VS WEB
+      const isCapacitorApp = !!(window.Capacitor && window.Capacitor.isNativePlatform());
+      const isIOSDevice = /iPad|iPhone|iPod/.test(navigator.userAgent);
+      
+      console.log('🎯 Native iOS Detection:', { 
+        isCapacitorApp, 
+        isIOSDevice,
+        userAgent: navigator.userAgent.substring(0, 50) 
+      });
+      
+      if (isIOSDevice && isCapacitorApp) {
+        console.log('📱 NATIVE iOS APP MODE - Full native features enabled');
+        
+        // NATIVE iOS INPUT HANDLING
+        document.addEventListener('focusin', (e) => {
+          if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') {
+            console.log('🎯 Native iOS input focus - no viewport manipulation needed');
+            // Let iOS handle input focus natively
+          }
+        });
+        
+        // NATIVE iOS AUDIO SETUP
+        if (window.Capacitor) {
+          window.Capacitor.Plugins.Device?.getInfo().then(info => {
+            console.log('📱 iOS Device Info:', info);
+          });
+        }
+        
+      } else {
+        console.log('🌐 Web Browser Mode - Standard web features');
+      }
+      
+      // PREVENT DOUBLE TAP ZOOM ONLY
+      let lastTouchEnd = 0;
+      document.addEventListener('touchend', (event) => {
+        const now = Date.now();
+        if (now - lastTouchEnd <= 300) {
+          event.preventDefault();
+        }
+        lastTouchEnd = now;
+      }, false);
+    </script>
+  </body>
+</html>

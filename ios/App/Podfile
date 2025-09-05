@@ -1,0 +1,28 @@
+platform :ios, '14.0'
+use_frameworks!
+
+# workaround to avoid Xcode caching of Pods that requires
+# Product -> Clean Build Folder after new Cordova plugins installed
+# Requires CocoaPods 1.6 or newer
+install! 'cocoapods', :disable_input_output_paths => true
+
+target 'App' do
+  # Use CocoaPods versions matching package.json
+  pod 'Capacitor', '~> 7.0'
+  pod 'CapacitorCordova', '~> 7.0'
+  pod 'CapacitorApp', '~> 7.0'
+  pod 'CapacitorHaptics', '~> 7.0'
+  pod 'CapacitorKeyboard', '~> 7.0'
+  pod 'CapacitorStatusBar', '~> 7.0'
+  
+  # Native Audio Plugin for lock screen functionality
+  pod 'CapacitorCommunityNativeAudio', :path => '../../node_modules/@capacitor-community/native-audio'
+end
+
+post_install do |installer|
+  installer.pods_project.targets.each do |target|
+    target.build_configurations.each do |config|
+      config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '14.0'
+    end
+  end
+end

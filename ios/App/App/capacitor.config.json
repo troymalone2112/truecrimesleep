@@ -1,0 +1,37 @@
+{
+	"appId": "com.englishmethod.truecrimeatbedtime",
+	"appName": "True Crime at Bedtime",
+	"webDir": "dist/public",
+	"server": {
+		"url": "https://www.truecrimesleep.com",
+		"androidScheme": "https",
+		"cleartext": false
+	},
+	"ios": {
+		"scheme": "True Crime at Bedtime",
+		"contentInset": "automatic",
+		"backgroundColor": "#000000",
+		"scrollEnabled": true,
+		"webContentsDebuggingEnabled": false,
+		"allowsLinkPreview": false
+	},
+	"android": {},
+	"plugins": {
+		"SplashScreen": {
+			"launchShowDuration": 2000,
+			"backgroundColor": "#000000",
+			"showSpinner": false
+		},
+		"Keyboard": {
+			"resize": "body",
+			"style": "dark",
+			"resizeOnFullScreen": true
+		}
+	},
+	"packageClassList": [
+		"NativeAudio",
+		"HapticsPlugin",
+		"KeyboardPlugin",
+		"StatusBarPlugin"
+	]
+}
